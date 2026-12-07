@@ -1,0 +1,214 @@
+/* =====================================================================
+   TEMA TERANG: "ALIEN STAGE" (terinspirasi karakter Sua)
+   Latar putih kebiruan yang bersih, aksen teal, ungu, dan pink.
+   Motif tetap sama: bulan sabit, bunga clematis, kilau bintang, bingkai sudut.
+   ===================================================================== */
+
+/* ===== 1. VARIABEL WARNA & DASAR =====
+   Semua warna disimpan di :root supaya mudah diganti di satu tempat. */
+:root{
+  --bg:#f3f8fc;           /* latar utama: putih kebiruan */
+  --panel:#ffffff;        /* permukaan kartu/panel */
+  --teal:#19c3ab;         /* warna utama: teal cerah (untuk isi tombol/latar) */
+  --teal-deep:#0b7f71;    /* teal gelap: untuk teks/garis agar kontras di latar terang */
+  --violet:#7c5cf0;       /* ungu (analogus dengan biru-teal) */
+  --pink:#d63a74;         /* aksen komplementer (lawan teal) untuk penanda penting */
+  --text:#14213d;         /* teks utama: navy gelap, lebih lembut dari hitam */
+  --muted:#51627f;        /* teks sekunder */
+  --line:rgba(20,33,61,.15);   /* garis tepi halus */
+  /* Variabel tambahan agar tema bisa diganti (nilai TERANG = default).
+     Tema gelap menimpa nilai-nilai ini di blok [data-theme="dark"] di bawah. */
+  --accent:#0b7f71;            /* warna teks/garis aksen (teal tua agar kontras) */
+  --surface:#ffffff;           /* permukaan tombol kecil */
+  --on-pink:#ffffff;           /* teks di atas label pink */
+  --found-bg:#0b7f71; --on-found:#ffffff;   /* label "DITEMUKAN" */
+  --edge:rgba(11,127,113,.3);  /* garis tepi bercahaya */
+  --shadow:rgba(20,33,61,.1); --shadow-soft:rgba(20,33,61,.06);
+  --header-bg:rgba(255,255,255,.85); --nav-bg:rgba(255,255,255,.95);
+  --hero-end:rgba(255,255,255,.9);
+  --input-bg:#ffffff; --input-line:rgba(20,33,61,.25); --placeholder:#8a97ad;
+  --toast-bg:#14213d; --toast-text:#ffffff;
+  --glow-a:rgba(25,195,171,.2); --glow-b:rgba(124,92,240,.14);
+  --sky-1:#f9fcff; --sky-2:#f3f8fc; --sky-3:#eaf2f9;
+  --dot-a:rgba(11,127,113,.45); --dot-b:rgba(124,92,240,.45);
+  --font-title:'Chakra Petch','Arial Narrow',system-ui,sans-serif;
+  --font-body:'Rajdhani','Arial Narrow',system-ui,sans-serif;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);   /* jaga konten dari poni HP */
+}
+/* ===== TEMA GELAP =====
+   Aktif saat <html data-theme="dark"> (diatur JavaScript lewat tombol bulan/matahari).
+   Hanya menimpa variabel, jadi seluruh komponen otomatis ikut berubah. */
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#070a14; --panel:#0d1424; --surface:rgba(255,255,255,.06);
+  --accent:#3de0c8; --pink:#ff7eb6; --on-pink:#2a0a18;
+  --found-bg:#3de0c8; --on-found:#04100e;
+  --text:#e8f1ff; --muted:#8fa3c4; --line:rgba(143,163,196,.28);
+  --edge:rgba(61,224,200,.32); --shadow:rgba(0,0,0,.4); --shadow-soft:rgba(0,0,0,.25);
+  --header-bg:rgba(7,10,20,.85); --nav-bg:rgba(7,10,20,.92); --hero-end:rgba(13,20,36,.8);
+  --input-bg:rgba(255,255,255,.05); --input-line:rgba(143,163,196,.35); --placeholder:#6b7f9f;
+  --toast-bg:#0d1424; --toast-text:#3de0c8;
+  --glow-a:rgba(61,224,200,.18); --glow-b:rgba(167,139,250,.18);
+  --sky-1:#0a1020; --sky-2:#070a14; --sky-3:#05070f;
+  --dot-a:#99ffff; --dot-b:#cbb8ff;
+}
+select option{background:var(--panel);color:var(--text)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; min-height:100vh; color:var(--text);
+  font-family:var(--font-body); font-weight:500; font-size:18px; letter-spacing:.02em;
+  /* Cahaya teal lembut dari atas, cahaya ungu lembut dari kanan bawah */
+  background:
+    radial-gradient(ellipse at 50% -10%,var(--glow-a),transparent 55%),
+    radial-gradient(ellipse at 90% 100%,var(--glow-b),transparent 50%),
+    linear-gradient(180deg,var(--sky-1),var(--sky-2) 60%,var(--sky-3));
+  background-attachment:fixed;
+  padding-bottom:90px;            /* ruang untuk menu bawah di HP */
+}
+h1,h2,h3{font-family:var(--font-title);font-weight:700;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px}
+
+/* Lapisan kilau: titik kecil teal/ungu yang berkedip pelan (pengganti bintang) */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(1.5px 1.5px at 20px 30px,var(--dot-a),transparent),
+    radial-gradient(1px 1px at 120px 80px,var(--dot-b),transparent),
+    radial-gradient(1.5px 1.5px at 200px 150px,var(--dot-a),transparent),
+    radial-gradient(1px 1px at 60px 170px,var(--dot-b),transparent);
+  background-size:240px 220px;
+  animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+/* Lampu sorot panggung: dua berkas cahaya tipis dari atas */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    linear-gradient(100deg,transparent 18%,rgba(25,195,171,.08) 28%,transparent 38%),
+    linear-gradient(80deg,transparent 62%,rgba(124,92,240,.07) 72%,transparent 82%)}
+
+/* ===== 2. HEADER & NAVIGASI ===== */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  padding:14px 20px;background:var(--header-bg);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--edge);box-shadow:0 4px 24px var(--shadow-soft)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-title);font-weight:700;
+  font-size:clamp(1.2rem,3.5vw,1.7rem);letter-spacing:.18em;color:var(--accent)}
+/* Tombol ganti tema: ikon BULAN di tema terang, ikon MATAHARI di tema gelap */
+.theme-btn{display:grid;place-items:center;width:44px;height:44px;padding:0;cursor:pointer;
+  color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:50%;transition:.3s}
+.theme-btn:hover{transform:rotate(-15deg) scale(1.08);box-shadow:0 0 16px rgba(25,195,171,.4)}
+.theme-btn svg{width:24px;height:24px}
+.theme-btn .sun{display:none}
+:root[data-theme="dark"] .theme-btn .moon{display:none}
+:root[data-theme="dark"] .theme-btn .sun{display:block}
+nav{display:flex;gap:8px}
+nav a{color:var(--text);text-decoration:none;font-family:var(--font-title);font-size:.95rem;
+  text-transform:uppercase;letter-spacing:.1em;padding:8px 20px;border:1px solid var(--line);
+  border-radius:4px;background:var(--surface);transition:.2s}
+nav a:hover{border-color:var(--accent);color:var(--accent)}
+/* Menu aktif: terisi teal, teks gelap agar kontras */
+nav a.active{background:var(--teal);color:#04201c;border-color:var(--teal);box-shadow:0 4px 14px rgba(25,195,171,.4)}
+/* Tombol suara */
+.sound{font-family:var(--font-title);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  padding:7px 16px;border-radius:999px;transition:.2s}
+.sound[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:rgba(25,195,171,.1)}
+.sound:hover{transform:translateY(-1px)}
+/* HP: menu pindah ke bawah layar */
+@media(max-width:700px){
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--nav-bg);backdrop-filter:blur(10px);
+    padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--edge);justify-content:space-around}
+  nav a{padding:8px 14px;font-size:.85rem}
+}
+
+/* ===== 3. HERO / BERANDA ===== */
+.view{display:none;animation:rise .4s ease-out}
+.view.show{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;margin:26px 0;padding:44px 28px;border-radius:8px;
+  background:linear-gradient(135deg,rgba(25,195,171,.2),rgba(124,92,240,.12) 60%,var(--hero-end));
+  border:1px solid var(--edge);box-shadow:0 10px 40px var(--shadow)}
+/* Judul memakai gradasi teal tua ke ungu (cukup gelap agar terbaca di latar terang) */
+.hero h1{position:relative;font-size:clamp(2.2rem,7vw,4.6rem);line-height:1.05;
+  background:linear-gradient(90deg,var(--accent),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{position:relative;font-size:1.25rem;color:var(--muted);max-width:520px}
+/* Lencana "LIVE" dengan titik pink berdenyut */
+.badge{position:relative;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-title);
+  font-size:.8rem;letter-spacing:.2em;color:var(--pink);margin-bottom:14px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--pink);
+  box-shadow:0 0 8px var(--pink);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+/* Bunga clematis besar samar sebagai dekorasi, berputar sangat pelan */
+.flower{position:absolute;right:-30px;top:-30px;width:260px;height:260px;color:var(--accent);opacity:.16;
+  animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin-top:26px}
+.stat{padding:16px;text-align:center;background:var(--panel);border:1px solid var(--line);
+  border-radius:6px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:.9rem;
+  box-shadow:0 4px 16px var(--shadow-soft)}
+.stat b{display:block;font-family:var(--font-title);font-size:2.8rem;color:var(--accent);letter-spacing:0}
+
+/* ===== 4. TOMBOL & FORM ===== */
+.btn{font-family:var(--font-title);font-size:1rem;text-transform:uppercase;letter-spacing:.1em;cursor:pointer;
+  padding:10px 26px;background:transparent;color:var(--accent);border:1px solid var(--accent);border-radius:4px;transition:.2s}
+.btn:hover{background:rgba(25,195,171,.14);box-shadow:0 4px 14px rgba(25,195,171,.3)}
+.btn.primary{background:var(--teal);color:#04201c;border-color:var(--teal)}
+.btn.primary:hover{background:#3fd6c0;box-shadow:0 6px 18px rgba(25,195,171,.45)}
+/* Tombol berbentuk tautan di hero (sebelumnya style inline, dipindah agar patuh CSP) */
+.hero a.btn{display:inline-block;text-decoration:none}
+/* Panel dengan bingkai sudut ala layar siaran (pseudo-element ::before dan ::after) */
+.panel{position:relative;padding:26px;background:var(--panel);border:1px solid var(--edge);
+  border-radius:8px;box-shadow:0 10px 36px var(--shadow)}
+.panel::before,.panel::after{content:"";position:absolute;width:18px;height:18px;border:2px solid var(--accent)}
+.panel::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.panel::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.panel h2{color:var(--accent);font-size:1.8rem;margin-bottom:16px;letter-spacing:.05em}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:flex;flex-direction:column;min-width:0;gap:6px;font-family:var(--font-title);font-size:.8rem;
+  text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.full{grid-column:1/-1}
+input,select,textarea{width:100%;min-width:0;font:inherit;font-size:1.05rem;letter-spacing:.02em;padding:10px 12px;color:var(--text);
+  background:var(--input-bg);border:1px solid var(--input-line);border-radius:4px;outline:none;transition:.2s}
+input::placeholder,textarea::placeholder{color:var(--placeholder)}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(25,195,171,.25)}
+#preview{max-width:100%;max-height:220px;object-fit:cover;margin-top:8px;border:1px solid var(--accent);border-radius:4px}
+@media(max-width:700px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* ===== 5. DAFTAR BARANG (KARTU) ===== */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.toolbar input{flex:1 1 200px} .toolbar select{flex:0 1 160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.card{position:relative;padding:16px;background:var(--panel);border:1px solid var(--line);
+  border-radius:8px;box-shadow:0 4px 16px var(--shadow-soft);transition:.25s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 12px 30px var(--shadow)}
+.card h3{font-size:1.35rem;margin:34px 0 8px;color:var(--text)}
+/* Label jenis: HILANG = pink (warna komplementer), DITEMUKAN = teal tua. Teks putih agar kontras */
+.tag{position:absolute;top:12px;left:12px;z-index:1;font-family:var(--font-title);font-size:.75rem;letter-spacing:.12em;
+  padding:4px 12px;border-radius:999px;background:var(--pink);color:var(--on-pink)}
+.tag.found{background:var(--found-bg);color:var(--on-found)}
+.card.done{opacity:.55}
+.card.done h3{text-decoration:line-through}
+.card small{display:block;color:var(--muted);font-weight:600}
+.card p{margin:8px 0;color:var(--text)}
+/* Foto di kartu: rasio 4:3, object-fit:cover agar tidak gepeng */
+.card img.photo{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:4px;margin-bottom:-22px}
+.card .photo + h3{margin-top:34px}
+.card .actions{display:flex;gap:8px;margin-top:14px}
+.card .btn{font-size:.8rem;padding:6px 16px}
+.hint{margin:0;font-size:.95rem;color:var(--muted)}
+/* Pemberitahuan database gagal dimuat, dan label "MENUNGGU" di kartu */
+.notice{grid-column:1/-1;padding:12px 16px;border:1px dashed var(--pink);border-radius:6px;color:var(--text)}
+.tag.wait{left:auto;right:12px;background:var(--violet);color:#fff}
+.empty{grid-column:1/-1;text-align:center;font-family:var(--font-title);font-size:1.5rem;color:var(--muted);padding:40px}
+
+/* ===== 6. TOAST (notifikasi) =====
+   Dibuat gelap agar menonjol di atas latar terang. */
+#toast{position:fixed;left:50%;top:calc(20px + env(safe-area-inset-top,0px));z-index:50;
+  transform:translate(-50%,-250%);background:var(--toast-bg);color:var(--toast-text);font-family:var(--font-title);
+  letter-spacing:.06em;padding:12px 24px;border:1px solid var(--teal);border-radius:16px;
+  width:max-content;max-width:calc(100vw - 32px);text-align:center;
+  box-shadow:0 8px 28px rgba(20,33,61,.3);transition:.35s}
+#toast.show{transform:translate(-50%,0)}
+
+/* Hormati pengguna yang mematikan animasi di perangkatnya */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

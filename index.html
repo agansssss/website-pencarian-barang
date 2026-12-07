@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<!-- viewport-fit=cover: agar tampil penuh di HP berponi; ukuran mengikuti lebar layar -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lost &amp; Found | Laporan Barang Hilang</title>
+<!-- Font bernuansa sci-fi dari Google Fonts (ada fallback jika gagal dimuat) -->
+<!-- Terapkan tema tersimpan SEBELUM halaman digambar agar tidak berkedip -->
+<script src="theme.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Rajdhani:wght@500;600&display=swap">
+<!-- CSS dipisah ke file style.css -->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== HTML: STRUKTUR HALAMAN ===== -->
+<header>
+  <div class="logo">
+    <!-- Tombol ganti tema. Klik bulan untuk tema gelap, klik matahari untuk kembali ke terang.
+         Kedua ikon ada di sini; CSS menampilkan salah satunya sesuai tema. -->
+    <button id="themeBtn" class="theme-btn" type="button" aria-label="Ganti ke tema gelap" title="Ganti tema">
+      <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    LOST &amp; FOUND
+  </div>
+  <!-- Menu navigasi; href #beranda dst. dibaca JavaScript untuk berpindah tampilan -->
+  <nav>
+    <a href="#beranda">Beranda</a>
+    <a href="#lapor">Lapor</a>
+    <a href="#daftar">Daftar</a>
+  </nav>
+  <!-- Tombol suara: menyalakan/mematikan efek suara. Status disimpan oleh JavaScript -->
+  <button id="soundBtn" class="sound" type="button" aria-pressed="true">Suara: ON</button>
+</header>
+
+<main class="wrap">
+  <!-- Tampilan 1: Beranda berisi hero dan statistik (angka diisi oleh JS) -->
+  <section id="beranda" class="view">
+    <div class="hero">
+      <!-- Dekorasi bunga clematis (6 kelopak = satu kelopak diputar tiap 60 derajat) -->
+      <svg class="flower" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8">
+        <ellipse cx="20" cy="9" rx="3.5" ry="8"/><ellipse cx="20" cy="9" rx="3.5" ry="8" transform="rotate(60 20 20)"/>
+        <ellipse cx="20" cy="9" rx="3.5" ry="8" transform="rotate(120 20 20)"/><ellipse cx="20" cy="9" rx="3.5" ry="8" transform="rotate(180 20 20)"/>
+        <ellipse cx="20" cy="9" rx="3.5" ry="8" transform="rotate(240 20 20)"/><ellipse cx="20" cy="9" rx="3.5" ry="8" transform="rotate(300 20 20)"/></g></svg>
+      <div class="badge">LIVE REPORT</div>
+      <h1>Cari &amp; Temukan<br>Barang yang Hilang</h1>
+      <p>Laporkan barang yang hilang atau yang Anda temukan, agar bisa kembali ke pemiliknya.</p>
+      <a class="btn primary" href="#lapor">Buat Laporan</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="sTotal">0</b>Total Laporan</div>
+      <div class="stat"><b id="sLost">0</b>Hilang</div>
+      <div class="stat"><b id="sFound">0</b>Ditemukan</div>
+      <div class="stat"><b id="sDone">0</b>Selesai</div>
+    </div>
+  </section>
+
+  <!-- Tampilan 2: Form laporan. required = wajib diisi (validasi bawaan browser) -->
+  <section id="lapor" class="view">
+    <div class="panel">
+      <h2>Buat Laporan</h2>
+      <form id="form">
+        <label>Jenis
+          <select name="type"><option value="lost">Kehilangan</option><option value="found">Menemukan</option></select>
+        </label>
+        <label>Nama Barang <input name="title" required maxlength="40" placeholder="Dompet hitam"></label>
+        <label>Lokasi <input name="place" required maxlength="50" placeholder="Taman Cihampelas"></label>
+        <label>Tanggal <input name="date" type="date" required></label>
+        <label class="full">Deskripsi <textarea name="desc" rows="3" maxlength="200" placeholder="Ciri-ciri khusus..."></textarea></label>
+        <label class="full">Kontak <input name="contact" required maxlength="40" placeholder="WhatsApp / email"></label>
+        <p class="hint full">Kontak akan tampil publik di daftar. Gunakan kontak yang aman dibagikan.</p>
+        <!-- Upload foto: accept="image/*" membatasi pilihan ke gambar. Di HP bisa langsung buka kamera -->
+        <label class="full">Foto Barang (opsional)
+          <input type="file" id="photo" name="photo" accept="image/*">
+          <!-- Pratinjau foto; disembunyikan (hidden) sampai ada foto yang dipilih -->
+          <img id="preview" alt="Pratinjau foto" hidden>
+        </label>
+        <button class="btn primary full" type="submit">Kirim Laporan</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Tampilan 3: Daftar laporan dengan pencarian dan filter -->
+  <section id="daftar" class="view">
+    <div class="toolbar">
+      <input id="q" placeholder="Cari barang atau lokasi...">
+      <select id="filter">
+        <option value="all">Semua</option><option value="lost">Hilang</option>
+        <option value="found">Ditemukan</option><option value="done">Selesai</option><option value="pending">Menunggu</option>
+      </select>
+    </div>
+    <div id="list" class="grid"></div>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<!-- JavaScript dipisah ke file script.js -->
+<script src="script.js"></script>
+</body>
+</html>

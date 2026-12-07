@@ -1,0 +1,17 @@
+# _headers: header keamanan untuk Netlify dan Cloudflare Pages.
+# Letakkan di folder yang sama dengan index.html. (GitHub Pages TIDAK membaca file ini.)
+/*
+  # CSP: hanya izinkan sumber yang benar-benar dipakai situs ini.
+  #  - script/style hanya dari situs sendiri (tidak ada script inline)
+  #  - font dari Google Fonts, gambar dari situs sendiri + data: (foto upload)
+  #  - frame-ancestors 'none' = situs tidak bisa dibenamkan di situs lain (anti-clickjacking)
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  # Paksa HTTPS selama 1 tahun
+  Strict-Transport-Security: max-age=31536000
+  # Cegah browser menebak tipe file
+  X-Content-Type-Options: nosniff
+  # Batasi info asal kunjungan yang dikirim ke situs lain
+  Referrer-Policy: strict-origin-when-cross-origin
+  # Matikan akses perangkat yang tidak dipakai
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  X-Frame-Options: DENY

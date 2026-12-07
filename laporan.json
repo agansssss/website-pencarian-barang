@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "type": "lost",
+    "title": "Dompet Kulit Hitam",
+    "place": "Alun-Alun Bandung",
+    "date": "2026-11-25",
+    "desc": "Berisi KTP dan kartu ATM.",
+    "contact": "0812-0000-1111",
+    "photo": "",
+    "done": false
+  },
+  {
+    "id": 2,
+    "type": "found",
+    "title": "Kunci Motor Honda",
+    "place": "Stasiun Bandung",
+    "date": "2026-11-27",
+    "desc": "Gantungan kunci biru.",
+    "contact": "0813-0000-2222",
+    "photo": "",
+    "done": false
+  }
+]
